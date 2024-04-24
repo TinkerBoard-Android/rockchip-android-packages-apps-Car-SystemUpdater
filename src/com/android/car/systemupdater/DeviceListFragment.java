@@ -139,8 +139,10 @@ public class DeviceListFragment extends Fragment implements UpFragment {
         for (VolumeInfo vol : vols) {
             File path = vol.getPathForUser(getActivity().getUserId());
             if (vol.getState() == VolumeInfo.STATE_MOUNTED
-                    && vol.getType() == VolumeInfo.TYPE_PUBLIC
-                    && path != null) {
+                    && vol.isVisibleForWrite(getActivity().getUserId())
+                    && (vol.getType() == VolumeInfo.TYPE_PUBLIC
+                    || vol.getType() == VolumeInfo.TYPE_EMULATED)
+                    && path != null && !volumes.contains(path)) {
                 volumes.add(path);
             }
         }

@@ -41,9 +41,12 @@ public class SystemUpdaterActivity extends AppCompatActivity
     private static final String FRAGMENT_TAG = "FRAGMENT_TAG";
     private static final int STORAGE_PERMISSIONS_REQUEST_CODE = 0;
     private static final String[] REQUIRED_STORAGE_PERMISSIONS = new String[]{
-            Manifest.permission.READ_EXTERNAL_STORAGE,
-            Manifest.permission.WRITE_EXTERNAL_STORAGE,
-            Manifest.permission.WRITE_MEDIA_STORAGE
+            Manifest.permission.READ_MEDIA_AUDIO,
+            Manifest.permission.READ_MEDIA_VIDEO,
+            Manifest.permission.READ_MEDIA_IMAGES,
+            // Manifest.permission.READ_EXTERNAL_STORAGE,
+            // Manifest.permission.WRITE_EXTERNAL_STORAGE,
+            Manifest.permission.WRITE_MEDIA_STORAGE,
     };
 
     @Override

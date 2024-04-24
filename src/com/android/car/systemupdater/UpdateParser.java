@@ -99,7 +99,16 @@ class UpdateParser {
         final String[] mProps;
 
         ParsedUpdate(File file, long offset, long size, String[] props) {
-            mUrl = FILE_URL_PREFIX + file.getAbsolutePath();
+            // send url with /data/media/ prefix to avoid permission issue
+            if (file.getAbsolutePath().startsWith("/storage/emulated/")) {
+                mUrl = FILE_URL_PREFIX
+                        + file.getAbsolutePath().replace("/storage/emulated/", "/data/media/");
+            } else if (file.getAbsolutePath().startsWith("/storage/")) {
+                mUrl = FILE_URL_PREFIX
+                        + file.getAbsolutePath().replace("/storage/", "/mnt/media_rw/");
+            } else {
+                mUrl = FILE_URL_PREFIX + file.getAbsolutePath();
+            }
             mOffset = offset;
             mSize = size;
             mProps = props;
