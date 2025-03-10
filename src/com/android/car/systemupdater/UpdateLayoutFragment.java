@@ -58,6 +58,7 @@ public class UpdateLayoutFragment extends Fragment implements UpFragment {
     private static final String EXTRA_UPDATE_FILE = "extra_update_file";
     private static final int PERCENT_MAX = 100;
     private static final String REBOOT_REASON = "reboot-ab-update";
+    private static final String REBOOT_MOS_REASON = "mos";
     private static final String NOTIFICATION_CHANNEL_ID = "update";
     private static final int NOTIFICATION_ID = 1;
 
@@ -180,7 +181,12 @@ public class UpdateLayoutFragment extends Fragment implements UpFragment {
         if (Log.isLoggable(TAG, Log.INFO)) {
             Log.i(TAG, "Rebooting Now.");
         }
-        mPowerManager.reboot(REBOOT_REASON);
+        if (getContext().getPackageManager() != null &&
+            getContext().getPackageManager().hasSystemFeature("android.hardware.vehicle.mos")) {
+            mPowerManager.reboot(REBOOT_MOS_REASON);
+        } else {
+            mPowerManager.reboot(REBOOT_REASON);
+        }
     }
 
     /** Attempt to install the update that is copied to the device. */
